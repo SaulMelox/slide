@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação de Análise de Gorjetas (Versão Local Corrigida)</title>
+    <!-- Carregando o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilo para os slides */
+        .slide {
+            display: none; /* Esconde todos os slides por padrão */
+        }
+        .active-slide {
+            display: block; /* Mostra apenas o slide ativo */
+        }
+        /* Estilo para as imagens da análise */
+        .analysis-img {
+            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.5rem;
+            background-color: #f3f4f6; /* Fundo cinza claro para imagens */
+        }
+        .img-container {
+            max-height: 350px; /* Limita a altura do container da imagem */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen font-sans p-4">
+    <!-- Container principal da apresentação -->
+    <div class="bg-white rounded-lg shadow-2xl w-full max-w-5xl aspect-video p-12 flex flex-col justify-center relative overflow-hidden">
+
+        <!-- Slide 1: Título -->
+        <div class="slide active-slide">
+            <h1 class="text-5xl font-bold text-blue-700 mb-4">Análise Estatística de Gorjetas</h1>
+            <p class="text-3xl text-gray-700">Apresentação Baseada nas Suas Análises e Testes.</p>
+        </div>
+
+        <!-- Slide 2: Visão Geral (Seu 'numSummary') -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Visão Geral dos Dados</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li><strong>Total da Conta (`total_bill`):</strong> Média de $19.79 (Mediana $17.80)</li>
+                    <li><strong>Gorjeta (`tip`):</strong> Média de $3.00 (Mediana $2.90)</li>
+                    <li><strong>Tamanho do Grupo (`size`):</strong> Média de 2.57 pessoas (Mediana 2)</li>
+                    <li><strong>Total de Observações:</strong> 244</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                    <!-- 
+                      ============================================================
+                      IMAGEM 1 AQUI: Tabela de Resumo (grafico_resumo.jpeg)
+                      ============================================================
+                    -->
+                    <img src="grafico_resumo.jpeg" alt="Tabela de Resumo Numérico (numSummary)" class="analysis-img max-h-64">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Distribuição (Seus Histogramas) -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Distribuição dos Dados (Histogramas)</h2>
+            <p class="text-xl text-gray-700 mb-4">`total_bill` e `tip` são assimétricos à direita. `size` é concentrado em 2 pessoas. Isso justifica o uso de testes não-paramétricos.</p>
+            <div class="grid grid-cols-3 gap-4 h-80">
+                <div class="flex flex-col items-center">
+                    <h3 class="font-semibold text-lg">Total da Conta</h3>
+                    <!-- 
+                      ============================================================
+                      IMAGEM 2 AQUI: Histograma Total Bill (hist_total_bill.jpeg)
+                      ============================================================
+                    -->
+                    <img src="hist_total_bill.jpeg" alt="Histograma de Total Bill" class="analysis-img">
+                </div>
+                <div class="flex flex-col items-center">
+                    <h3 class="font-semibold text-lg">Gorjeta</h3>
+                    <!-- 
+                      ============================================================
+                      IMAGEM 3 AQUI: Histograma Gorjeta (hist_tip.jpeg)
+                      ============================================================
+                    -->
+                    <img src="hist_tip.jpeg" alt="Histograma de Tip" class="analysis-img">
+                </div>
+                <div class="flex flex-col items-center">
+                    <h3 class="font-semibold text-lg">Tamanho do Grupo</h3>
+                    <!-- 
+                      ============================================================
+                      IMAGEM 4 AQUI: Histograma Tamanho (hist_size.jpeg)
+                      ============================================================
+                    -->
+                    <img src="hist_size.jpeg" alt="Histograma de Size" class="analysis-img">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Insight 1: A Correlação Principal -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Insight 1: Conta vs. Gorjeta</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li><strong>Correlação de Pearson: 0.676</strong></li>
+                    <li><strong>p-value: < 2.2e-16</strong> (Extremamente significativo)</li>
+                    <li class="mt-4 font-semibold text-green-700">Conclusão: Há uma correlação positiva forte e estatisticamente significativa. Contas maiores dão gorjetas maiores.</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                     <!-- 
+                      ============================================================
+                      IMAGEM 5 AQUI: Teste Correlação Pearson (teste_corr_pearson.jpeg)
+                      ============================================================
+                    -->
+                     <img src="teste_corr_pearson.jpeg" alt="Teste de Correlação de Pearson" class="analysis-img max-h-64">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Insight 2: Correlações Adicionais -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Insight 2: O Papel do Tamanho</h2>
+             <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li><strong>`size` vs. `tip`: 0.489</strong> (Positiva moderada)</li>
+                    <li><strong>`size` vs. `total_bill`: 0.598</strong> (Positiva moderada/forte)</li>
+                    <li class="mt-4 font-semibold text-blue-700">Conclusão: Grupos maiores tendem a ter contas maiores e, consequentemente, dar gorjetas maiores (em valor bruto).</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                     <!-- 
+                      ============================================================
+                      IMAGEM 6 AQUI: Matriz de Correlação (teste_corr_matrix.jpeg)
+                      ============================================================
+                    -->
+                     <img src="teste_corr_matrix.jpeg" alt="Matriz de Correlação" class="analysis-img max-h-64">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Insight 3: Jantar vs. Almoço -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Insight 3: Jantar vs. Almoço</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li><strong>Teste:</strong> Wilcoxon Rank Sum Test</li>
+                    <li><strong>Medianas:</strong> Jantar ($3.00) vs. Almoço ($2.25)</li>
+                    <li><strong>p-value: 0.02883</strong> (Significativo)</li>
+                    <li class="mt-4 font-semibold text-green-700">Conclusão: A diferença é estatisticamente significativa. A mediana da gorjeta no jantar é maior que no almoço.</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                     <!-- 
+                      ============================================================
+                      IMAGEM 7 AQUI: Teste Wilcoxon Time (teste_wilcox_time.jpeg)
+                      ============================================================
+                    -->
+                     <img src="teste_wilcox_time.jpeg" alt="Teste Wilcoxon para Time" class="analysis-img max-h-72">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Insight 4: O Dia da Semana (Gráfico) -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Insight 4: Dia da Semana (Visual)</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li>O seu Boxplot mostra visualmente as diferenças nas gorjetas por dia.</li>
+                    <li>O Domingo (`Sun`) parece ter a mediana mais alta e a maior variação.</li>
+                    <li>A Quinta-feira (`Thur`) parece ter a menor mediana.</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                     <!-- 
+                      ============================================================
+                      IMAGEM 8 AQUI: Gráfico Boxplot Dia (grafico_boxplot_day.jpeg)
+                      ============================================================
+                    -->
+                     <img src="grafico_boxplot_day.jpeg" alt="Boxplot de Gorjeta por Dia" class="analysis-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Insight 4: O Dia da Semana (Teste) -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Insight 4: Dia da Semana (Teste)</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li><strong>Teste:</strong> Kruskal-Wallis Test</li>
+                    <li><strong>Medianas:</strong> Dom ($3.15) > Sex ($3.00) > Sáb ($2.75) > Qui ($2.30)</li>
+                    <li><strong>p-value: 0.03566</strong> (Significativo)</li>
+                    <li class="mt-4 font-semibold text-green-700">Conclusão: O teste confirma o que o gráfico sugeriu. O dia da semana afeta o valor da gorjeta.</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                     <!-- 
+                      ============================================================
+                      IMAGEM 9 AQUI: Teste Kruskal-Wallis Dia (teste_kruskal_day.jpeg)
+                      ============================================================
+                    -->
+                     <img src="teste_kruskal_day.jpeg" alt="Teste Kruskal-Wallis para Dia" class="analysis-img max-h-72">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Insight 5: O Efeito "Fumante" -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Insight 5: Fumante vs. Não-Fumante</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <ul class="text-2xl text-gray-700 list-disc list-inside space-y-4">
+                    <li><strong>Teste:</strong> Wilcoxon Rank Sum Test</li>
+                    <li><strong>Medianas:</strong> Fumante ($3.00) vs. Não-Fumante ($2.74)</li>
+                    <li><strong>p-value: 0.7919</strong> (Não significativo)</li>
+                    <li class="mt-4 font-semibold text-red-700">Conclusão: A diferença NÃO é estatisticamente significativa. Ser fumante ou não parece não afetar a gorjeta.</li>
+                </ul>
+                <div class="h-full flex items-center justify-center img-container">
+                     <!-- 
+                      ============================================================
+                      IMAGEM 10 AQUI: Teste Wilcoxon Fumante (teste_wilcox_smoker.jpeg)
+                      ============================================================
+                    -->
+                     <img src="teste_wilcox_smoker.jpeg" alt="Teste Wilcoxon para Fumante" class="analysis-img max-h-72">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Conclusões Finais -->
+        <div class="slide">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Conclusões das Suas Análises</h2>
+            <ol class="text-2xl text-gray-700 list-decimal list-inside space-y-4">
+                <li>O <strong>valor total da conta</strong> é o principal fator que influencia a gorjeta (Correlação forte e positiva).</li>
+                <li>As gorjetas são <strong>estatisticamente maiores</strong> no <strong>Jantar</strong> do que no Almoço.</li>
+                <li>O <strong>dia da semana</strong> também tem um efeito <strong>estatisticamente significativo</strong> nas gorjetas (Kruskal-Wallis).</li>
+                <li>Ser <strong>fumante</strong> ou não <strong>NÃO</strong> mostrou ter um efeito estatístico real no valor da gorjeta.</li>
+            </ol>
+        </div>
+
+        <!-- Controles de Navegação -->
+        <div class="absolute bottom-8 left-12">
+            <button id="prevBtn" class="py-2 px-5 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition">
+                &larr; Anterior
+            </button>
+        </div>
+        <div class="absolute bottom-8 right-12">
+            <button id="nextBtn" class="py-2 px-5 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition">
+                Próximo &rarr;
+            </á>
+        </div>
+        
+        <!-- Contador de Slides -->
+        <div id="slideCounter" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gray-500 text-sm">
+            Slide 1 / 10
+        </div>
+
+    </div>
+
+    <script>
+        // Lógica do JavaScript para os slides
+        const slides = document.querySelectorAll('.slide');
+        const prevButton = document.getElementById('prevBtn');
+        const nextButton = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            // Lógica para dar a volta
+            if (n >= totalSlides) {
+                currentSlide = 0;
+            } else if (n < 0) {
+                currentSlide = totalSlides - 1;
+            } else {
+                currentSlide = n;
+            }
+
+            // Esconde todos os slides
+            slides.forEach(slide => {
+                slide.classList.remove('active-slide');
+            });
+
+            // Mostra o slide atual
+            slides[currentSlide].classList.add('active-slide');
+
+            // Atualiza o contador
+            slideCounter.textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        // Event Listeners
+        nextButton.addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+
+        prevButton.addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+
+        // Mostrar o primeiro slide inicialmente
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
+
